@@ -1364,16 +1364,16 @@
                     <a class="button-secondary" href="https://teckdebate.medium.com/" target="_blank" rel="noreferrer">Read Medium Articles</a>
                 </div>
                 <ul class="stat-strip" aria-label="Homelab at a glance">
-                    <li><strong>52</strong><span>published articles</span></li>
+                    <li><strong data-stat="articles">52</strong><span>published articles</span></li>
                     <li><strong>25+</strong><span>open-source tools</span></li>
-                    <li><strong>1,749 kWh</strong><span>solar generated</span></li>
-                    <li><strong>&#8377;13.7k</strong><span>saved by solar</span></li>
-                    <li><strong>99 days</strong><span>host uptime</span></li>
-                    <li><strong>62k</strong><span>DNS queries / day</span></li>
-                    <li><strong>13%</strong><span>blocked (ads, trackers)</span></li>
+                    <li><strong data-stat="kwh">1,749 kWh</strong><span>solar generated</span></li>
+                    <li><strong data-stat="saved">&#8377;13.7k</strong><span>saved by solar</span></li>
+                    <li><strong data-stat="uptime">99 days</strong><span>host uptime</span></li>
+                    <li><strong data-stat="dns">62k</strong><span>DNS queries / day</span></li>
+                    <li><strong data-stat="blocked">13%</strong><span>blocked (ads, trackers)</span></li>
                     <li><strong>14</strong><span>power safety rules</span></li>
                 </ul>
-                <p class="stat-asof">Measured from Home Assistant, Grafana and Loki, as of 23 Nov 2026. DNS figures are a 7-day average.</p>
+                <p class="stat-asof" id="stat-asof">Measured from Home Assistant, Grafana and Loki, as of 23 Nov 2026. DNS figures are a 7-day average.</p>
             </div>
             <div class="stage" id="stage">
             <div class="chip chip-a" aria-hidden="true"><span class="dot"></span>6 VLANs · segmented</div>
@@ -1748,6 +1748,40 @@ homelab-copilot  six-vlan  frigate-nvr  azure-landing-zone</pre>
                         </div>
                     </article>
 
+                    <!-- Home Control Project -->
+                    <article class="project-card">
+                        <header>
+                            <div>
+                                <span class="label">Go / DNS Control</span>
+                                <h3>Home Control: One-Tap YouTube Switch</h3>
+                            </div>
+                            <div class="project-meta">Status: Active</div>
+                        </header>
+                        <p>A small web app that lets non-technical family members block or unblock YouTube per device, without touching the AdGuard Home dashboard.</p>
+                        <div class="project-specs">
+                            <div class="spec-line">
+                                <strong>Problem</strong>
+                                <span>Schedules answer when to block; parents needed a way to turn YouTube off right now.</span>
+                            </div>
+                            <div class="spec-line">
+                                <strong>Stack</strong>
+                                <span>Go (standard library only), AdGuard Home client API, HTML/CSS/JS, Docker Compose.</span>
+                            </div>
+                            <div class="spec-line">
+                                <strong>Architecture</strong>
+                                <span>Reads the AdGuard client, edits its blocked services, writes the whole client object back, then saves local state.</span>
+                            </div>
+                            <div class="spec-line">
+                                <strong>Limits</strong>
+                                <span>No authentication; built for a trusted LAN only.</span>
+                            </div>
+                        </div>
+                        <div class="card-links">
+                            <a href="https://github.com/AcidBurn18/homeserver_public/tree/main/services/home-control" target="_blank" rel="noreferrer">GitHub Code</a>
+                            <a href="https://teckdebate.medium.com/building-a-parent-proof-youtube-toggle-with-go-and-the-adguard-home-api-d079cec78cf1" target="_blank" rel="noreferrer">Deep-Dive Article</a>
+                        </div>
+                    </article>
+
                     <!-- Power & Automation Project -->
                     <article class="project-card">
                         <header>
@@ -1987,6 +2021,20 @@ homelab-copilot  six-vlan  frigate-nvr  azure-landing-zone</pre>
                 <div class="writing-group">
                     <h3 class="sub-title">Automation & CI/CD</h3>
                     <div class="article-grid">
+                        <article class="article-card">
+                            <header>
+                                <span class="label">Go / AdGuard Home</span>
+                                <h3>Building a Parent-Proof YouTube Toggle with Go and the AdGuard Home API</h3>
+                                <div class="article-meta">22 Dec 2026</div>
+                            </header>
+                            <p>
+                                Turning AdGuard Home's client API into a single switch my parents can use, including the update call that needs the whole client object back.
+                            </p>
+                            <div class="card-links">
+                                <a href="https://teckdebate.medium.com/building-a-parent-proof-youtube-toggle-with-go-and-the-adguard-home-api-d079cec78cf1" target="_blank" rel="noreferrer">Read Article on Medium</a>
+                            </div>
+                        </article>
+
                         <article class="article-card">
                             <header>
                                 <span class="label">Automation</span>
@@ -2884,5 +2932,13 @@ Plan: <span class="ok">1 to add</span>, 0 to change, 0 to destroy.
         }
     })();
     </script>
+<script>
+(function(){fetch('stats.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(s){
+var f=function(n){return n>=1000?(n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,'')+'k':String(n)};
+var v={articles:s.articles,kwh:s.solar_kwh.toLocaleString('en-US')+' kWh',saved:'\u20B9'+(s.solar_saved_inr/1000).toFixed(1)+'k',uptime:s.uptime_days+' days',dns:f(s.dns_per_day),blocked:s.dns_blocked_pct+'%'};
+Object.keys(v).forEach(function(k){var e=document.querySelector('[data-stat="'+k+'"]');if(e)e.textContent=v[k]});
+var a=document.getElementById('stat-asof');if(a)a.textContent='Measured from Home Assistant, Grafana and Loki, as of '+s.as_of+'. DNS figures are a 7-day average.';
+}).catch(function(){});})();
+</script>
 </body>
 </html>
