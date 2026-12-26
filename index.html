@@ -219,7 +219,15 @@
             margin-bottom: 24px;
         }
 
-        .stat-strip { list-style: none; display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 14px 26px; margin: 26px 0 0; padding: 0; }
+        .stat-strip { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); justify-content: start; gap: 14px 26px; margin: 26px 0 0; padding: 0; }
+        .stat-head { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; opacity: .6; margin: 22px 0 0; }
+        .hero-copy p.stat-head { font-size: .7rem; line-height: 1.2; margin: 22px 0 0; }
+        .hero-copy p.stat-note { font-size: .78rem; margin: 8px 0 0; opacity: .75; }
+        .stat-head + .stat-strip { margin-top: 8px; }
+        .stat-strip.work strong { font-size: 1.45rem; }
+        .stat-strip.work { grid-template-columns: repeat(4, 1fr); }
+        @media (max-width: 600px) { .stat-strip { grid-template-columns: repeat(2, 1fr) !important; } }
+        .map-lead { margin: 0 0 14px; }
         .stat-strip li { display: flex; flex-direction: column; }
         .stat-strip strong { font-size: 1.2rem; line-height: 1.1; }
         .stat-strip span { font-size: .78rem; opacity: .7; }
@@ -1363,17 +1371,24 @@
                     <a class="button" href="#projects">Explore Projects</a>
                     <a class="button-secondary" href="https://teckdebate.medium.com/" target="_blank" rel="noreferrer">Read Medium Articles</a>
                 </div>
-                <ul class="stat-strip" aria-label="Homelab at a glance">
-                    <li><strong data-stat="articles">52</strong><span>published articles</span></li>
-                    <li><strong>25+</strong><span>open-source tools</span></li>
-                    <li><strong data-stat="kwh">1,749 kWh</strong><span>solar generated</span></li>
-                    <li><strong data-stat="saved">&#8377;13.7k</strong><span>saved by solar</span></li>
-                    <li><strong data-stat="uptime">99 days</strong><span>host uptime</span></li>
-                    <li><strong data-stat="dns">62k</strong><span>DNS queries / day</span></li>
-                    <li><strong data-stat="blocked">13%</strong><span>blocked (ads, trackers)</span></li>
-                    <li><strong>14</strong><span>power safety rules</span></li>
+                <p class="stat-head">At work</p>
+                <ul class="stat-strip work" aria-label="Work impact">
+                    <li><strong>4.5 yrs</strong><span>cloud, DevOps &amp; platform</span></li>
+                    <li><strong>35+</strong><span>Terraform modules upgraded, 200+ teams</span></li>
+                    <li><strong>60%</strong><span>less manual PR review time</span></li>
+                    <li><strong>50%</strong><span>faster CI/CD pipelines</span></li>
                 </ul>
-                <p class="stat-asof" id="stat-asof">Measured from Home Assistant, Grafana and Loki, as of 23 Nov 2026. DNS figures are a 7-day average.</p>
+                <p class="stat-note">Google Cloud Professional Cloud Architect · Azure Administrator Associate</p>
+                <p class="stat-head">Homelab, measured</p>
+                <ul class="stat-strip" aria-label="Homelab at a glance">
+                    <li><strong data-stat="containers">54</strong><span>containers running</span></li>
+                    <li><strong data-stat="automations">44</strong><span>active automations</span></li>
+                    <li><strong data-stat="traffic">2.2 TB</strong><span>through the switch, 7 days</span></li>
+                    <li><strong data-stat="dns">62k</strong><span>DNS queries / day</span></li>
+                    <li><strong data-stat="blocked">13%</strong><span>DNS filtered</span></li>
+                    <li><strong data-stat="articles">52</strong><span>published articles</span></li>
+                </ul>
+                <p class="stat-asof" id="stat-asof">Measured from Home Assistant as of 26 Dec 2026. DNS figures are a 7-day average as of 23 Nov 2026.</p>
             </div>
             <div class="stage" id="stage">
             <div class="chip chip-a" aria-hidden="true"><span class="dot"></span>6 VLANs · segmented</div>
@@ -1462,6 +1477,7 @@ homelab-copilot  six-vlan  frigate-nvr  azure-landing-zone</pre>
                 <div class="section-head">
                     <h2 class="section-title">The homelab as one cohesive system.</h2>
                 </div>
+                <p class="map-lead">Segmented network, DNS filtering, reverse proxy and private remote access, with logs collected for troubleshooting.</p>
                 <div class="diagram-wrap">
                     <div class="diagram">
                         <div class="diagram-tools">
@@ -1485,6 +1501,12 @@ homelab-copilot  six-vlan  frigate-nvr  azure-landing-zone</pre>
                                 <path class="edge" data-from="npm" data-to="apps" d="M660 185 C700 160 700 110 740 100"/>
                                 <path class="edge" data-from="npm" data-to="frigate" d="M660 200 H740"/>
                                 <path class="edge" data-from="npm" data-to="monitor" d="M660 215 C700 240 700 300 740 310"/>
+                            </g>
+                            <g aria-hidden="true">
+                                <text class="elabel" x="342" y="256">firewall · VLAN separation</text>
+                                <text class="elabel" x="668" y="64">DNS filtering</text>
+                                <text class="elabel" x="580" y="250" text-anchor="middle">single entry point</text>
+                                <text class="elabel" x="420" y="345">private remote access</text>
                             </g>
                             <g class="node warm" data-id="internet" tabindex="0" role="button" aria-label="Internet">
                                 <rect x="30" y="170" width="120" height="60" rx="12"/>
@@ -1808,6 +1830,10 @@ homelab-copilot  six-vlan  frigate-nvr  azure-landing-zone</pre>
                             <div class="spec-line">
                                 <strong>Impact</strong>
                                 <span>Hands-off day/night source switching, explicit low-battery load shedding, and alerts before a failure, on the same observability stack as the IT workloads.</span>
+                            </div>
+                            <div class="spec-line">
+                                <strong>Live</strong>
+                                <span><span data-stat="kwh">1,957 kWh</span> generated, <span data-stat="saved">&#8377;14.7k</span> saved.</span>
                             </div>
                         </div>
                         <div class="card-links">
@@ -2934,10 +2960,18 @@ Plan: <span class="ok">1 to add</span>, 0 to change, 0 to destroy.
     </script>
 <script>
 (function(){fetch('stats.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(s){
-var f=function(n){return n>=1000?(n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,'')+'k':String(n)};
-var v={articles:s.articles,kwh:s.solar_kwh.toLocaleString('en-US')+' kWh',saved:'\u20B9'+(s.solar_saved_inr/1000).toFixed(1)+'k',uptime:s.uptime_days+' days',dns:f(s.dns_per_day),blocked:s.dns_blocked_pct+'%'};
-Object.keys(v).forEach(function(k){var e=document.querySelector('[data-stat="'+k+'"]');if(e)e.textContent=v[k]});
-var a=document.getElementById('stat-asof');if(a)a.textContent='Measured from Home Assistant, Grafana and Loki, as of '+s.as_of+'. DNS figures are a 7-day average.';
+function set(k,v){document.querySelectorAll('[data-stat="'+k+'"]').forEach(function(e){e.textContent=v})}
+function has(n){return typeof n==='number'&&isFinite(n)}
+function k(n){return n>=1000?(n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,'')+'k':String(n)}
+if(has(s.articles))set('articles',s.articles);
+if(has(s.containers_running))set('containers',s.containers_running);
+if(has(s.automations_active))set('automations',s.automations_active);
+if(has(s.traffic_7d_gib))set('traffic',(s.traffic_7d_gib/1024).toFixed(1)+' TB');
+if(has(s.dns_per_day))set('dns',k(s.dns_per_day));
+if(has(s.dns_blocked_pct))set('blocked',s.dns_blocked_pct+'%');
+if(has(s.solar_kwh))set('kwh',s.solar_kwh.toLocaleString('en-US')+' kWh');
+if(has(s.solar_saved_inr))set('saved','\u20B9'+(s.solar_saved_inr/1000).toFixed(1)+'k');
+var a=document.getElementById('stat-asof');if(a&&s.as_of)a.textContent='Measured from Home Assistant as of '+s.as_of+'. DNS figures are a 7-day average as of '+(s.dns_as_of||s.as_of)+'.';
 }).catch(function(){});})();
 </script>
 </body>
