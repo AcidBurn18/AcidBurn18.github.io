@@ -1,12 +1,12 @@
 {
-  "as_of": "28 Dec 2026",
-  "dns_as_of": "28 Dec 2026",
+  "as_of": "29 Dec 2026",
+  "dns_as_of": "29 Dec 2026",
   "articles": 54,
   "containers_running": 55,
-  "automations_active": 44,
-  "traffic_7d_gib": 2440,
-  "solar_kwh": 1961,
-  "solar_saved_inr": 14709,
-  "dns_per_day": 95671,
-  "dns_blocked_pct": 10
+  "automations_active": 46,
+  "traffic_7d_gib": 2448,
+  "solar_kwh": 1964,
+  "solar_saved_inr": 14728,
+  "dns_per_day": 97340,
+  "dns_blocked_pct": 11
 }
